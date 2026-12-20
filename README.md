@@ -1,6 +1,6 @@
 # k-opt-lbfgs
 
-K1662 · 拟牛顿优化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1662 · 拟牛顿优化 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 BFGS 逆 Hessian 割线更新与拟牛顿下降方向计算器，严格校验曲率条件 s^T y > 0 并验证方向为下降方向。
 
@@ -11,7 +11,7 @@ BFGS 逆 Hessian 割线更新与拟牛顿下降方向计算器，严格校验曲
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import opt_lbfgs;`：
 
 ```sh
-k add kense-labs/k-opt-lbfgs --version "^0.1.0"
+k add kense-labs/k-opt-lbfgs --version "^0.1.1"
 k lock
 k audit
 ```
