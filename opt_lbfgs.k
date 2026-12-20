@@ -1,7 +1,7 @@
 namespace opt_lbfgs;
 
 import std;
-import .internal.core;
+import .internal.opt_lbfgs_core;
 
 struct LbfgsStep {
     ok:                bool   = false,
@@ -24,24 +24,24 @@ fn update_inverse(s: const f64[:], y: const f64[:], g: const f64[:]) -> LbfgsSte
     if n < 1 || n > 6 || y.len != n || g.len != n {
         return LbfgsStep { ok: false, rc: 1, .. };
     }
-    let sy = core::dot(s, y, n);
-    let yy = core::dot(y, y, n);
+    let sy = opt_lbfgs_core::dot(s, y, n);
+    let yy = opt_lbfgs_core::dot(y, y, n);
     if sy <= 1.0e-12 {
         return LbfgsStep { ok: false, rc: 2, .. };
     }
     let rho = 1.0 / sy;
-    let alpha = rho * core::dot(s, g, n);
+    let alpha = rho * opt_lbfgs_core::dot(s, g, n);
     var q: f64[6] = [0.0; 6];
     for i in 0..n { q[i] = g[i] - alpha * y[i]; }
     let gamma = if yy > 1.0e-12 { sy / yy } else { 1.0 };
     var r: f64[6] = [0.0; 6];
     for i in 0..n { r[i] = gamma * q[i]; }
-    let beta = rho * core::dot(y, r[..], n);
+    let beta = rho * opt_lbfgs_core::dot(y, r[..], n);
     var out = LbfgsStep { ok: true, rc: 0, n: n, gamma: gamma, .. };
     for i in 0..n {
         r[i] += s[i] * (alpha - beta);
         out.dir[i] = -r[i];
     }
-    out.directional_deriv = core::dot(g, out.dir[..], n);
+    out.directional_deriv = opt_lbfgs_core::dot(g, out.dir[..], n);
     return out;
 }

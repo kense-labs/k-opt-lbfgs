@@ -1,4 +1,4 @@
-namespace core;
+namespace opt_lbfgs_core;
 
 import std;
 
