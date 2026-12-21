@@ -12,14 +12,14 @@ struct LbfgsStep {
     directional_deriv: f64    = 0.0,
 }
 
-fn lbfgs_diagnostic(rc: i64) -> const u8[:] {
+inline fn lbfgs_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid vector dimensions"; }
     return "curvature condition s^T y > 0 violated";
 }
 
 // Single-pair L-BFGS two-loop recursion from H0 = gamma * I
-fn update_inverse(s: const f64[:], y: const f64[:], g: const f64[:]) -> LbfgsStep {
+inline fn update_inverse(s: const f64[:], y: const f64[:], g: const f64[:]) -> LbfgsStep {
     let n = s.len;
     if n < 1 || n > 6 || y.len != n || g.len != n {
         return LbfgsStep { ok: false, rc: 1, .. };
